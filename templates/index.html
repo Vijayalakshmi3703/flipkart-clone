@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="category-section">
+
+    <h2>Shop By Category</h2>
+
+    <div class="category-container">
+
+        {% for category in categories %}
+
+        <div class="category-card">
+
+            {% if category.category_image %}
+
+            <img
+                src="{{ category.category_image.url }}"
+                alt="{{ category.category_name }}"
+            >
+
+            {% endif %}
+
+            <h3>
+                {{ category.category_name }}
+            </h3>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="product-section">
+
+    <h2>Best Deals For You</h2>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.image %}
+
+            <img
+                src="{{ product.image.url }}"
+                alt="{{ product.product_name }}"
+            >
+
+            {% endif %}
+
+            <h3>
+                {{ product.product_name }}
+            </h3>
+
+            <p class="brand">
+                {{ product.brand }}
+            </p>
+
+            <p class="price">
+                ₹{{ product.price }}
+            </p>
+
+            {% if product.discount_price %}
+
+            <p class="discount-price">
+                ₹{{ product.discount_price }}
+            </p>
+
+            {% endif %}
+
+            <span class="rating">
+                ⭐ {{ product.rating }}
+            </span>
+
+        </div>
+
+        {% empty %}
+
+        <p>No products available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

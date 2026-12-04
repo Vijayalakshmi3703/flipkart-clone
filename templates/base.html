@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flipkart</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    {% block css %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Flipkart
+        </div>
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                placeholder="Search for Products, Brands and More"
+            >
+
+            <button>🔍</button>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#">Login</a>
+            <a href="#">Cart</a>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</body>
+
+</html>

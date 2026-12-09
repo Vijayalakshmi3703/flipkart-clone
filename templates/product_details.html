@@ -1,0 +1,110 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/product_details.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="product-details-container">
+
+    <!-- Product Image -->
+    <div class="product-image">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+        {% else %}
+            <p>Image Not Available</p>
+        {% endif %}
+    </div>
+
+    <!-- Product Information -->
+    <div class="product-info">
+
+        <p class="brand">{{ product.brand }}</p>
+
+        <h1>{{ product.product_name }}</h1>
+
+        <p class="category">
+            Category: {{ product.category }}
+        </p>
+
+        <p class="rating">
+            ⭐ {{ product.rating }} / 5
+        </p>
+
+        <hr>
+
+        <h3>Description</h3>
+        <p class="description">
+            {{ product.description }}
+        </p>
+
+        <hr>
+
+        <!-- Product Price -->
+        <div class="price-section">
+
+            {% if product.discount_price %}
+                <h2 class="discount-price">
+                    ₹{{ product.discount_price }}
+                </h2>
+
+                <p class="original-price">
+                    ₹{{ product.price }}
+                </p>
+
+                <p class="discount-text">
+                    Special Price Available
+                </p>
+
+            {% else %}
+                <h2 class="discount-price">
+                    ₹{{ product.price }}
+                </h2>
+            {% endif %}
+
+        </div>
+
+        <!-- Stock -->
+        {% if product.stock > 0 %}
+            <p class="stock available">
+                In Stock: {{ product.stock }}
+            </p>
+        {% else %}
+            <p class="stock unavailable">
+                Out of Stock
+            </p>
+        {% endif %}
+
+        <!-- Add to Cart -->
+        {% if product.stock > 0 %}
+
+            <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+
+                <button type="submit" class="add-cart-btn">
+                    ADD TO CART
+                </button>
+            </form>
+
+            <button type="button" class="buy-now-btn"
+                onclick="window.location.href='{% url 'add_to_cart' product.id %}'">
+                BUY NOW
+            </button>
+
+        {% else %}
+
+            <button class="out-of-stock-btn" disabled>
+                OUT OF STOCK
+            </button>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+

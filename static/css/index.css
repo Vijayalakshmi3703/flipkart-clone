@@ -127,3 +127,93 @@
 
     font-size: 13px;
 }
+
+.product-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.product-card {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+/* PRODUCT LINK - REMOVE BLUE AND UNDERLINE */
+
+a.product-link,
+a.product-link:link,
+a.product-link:visited,
+a.product-link:hover,
+a.product-link:active,
+a.product-link:focus {
+    color: #222 !important;
+    text-decoration: none !important;
+    display: block;
+}
+
+/* All text inside product link */
+
+a.product-link * {
+    text-decoration: none !important;
+}
+
+/* Product name */
+
+a.product-link h3 {
+    color: #222 !important;
+}
+
+/* Brand */
+
+a.product-link .brand {
+    color: #777 !important;
+}
+
+/* Price */
+
+a.product-link .price {
+    color: #222 !important;
+}
+
+/* Discount price */
+
+a.product-link .discount-price {
+    color: #388e3c !important;
+}
+
+/* Hover */
+
+a.product-link:hover h3 {
+    color: #222 !important;
+}
+/* Product Card Text */
+
+.product-link h3,
+.product-link p {
+    color: #222;
+    text-decoration: none;
+}
+
+/* Hover Effect */
+
+.product-link:hover .product-card {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.category-link {
+    text-decoration: none;
+    color: black;
+}
+
+.category-link img {
+    cursor: pointer;
+}
+
+.category-link h3 {
+    color: black;
+}
+

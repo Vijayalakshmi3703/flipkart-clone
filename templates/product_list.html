@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/product_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="listing-page">
+
+    <!-- CATEGORY FILTER -->
+
+    <aside class="filter-section">
+
+        <h2>Categories</h2>
+
+        <a href="{% url 'product_list' %}" class="category-link">
+            All Products
+        </a>
+
+        {% for category in categories %}
+
+            <a href="?category={{ category.id }}"
+               class="category-link">
+
+                {{ category.category_name }}
+
+            </a>
+
+        {% endfor %}
+
+    </aside>
+
+
+    <!-- PRODUCT LIST -->
+
+    <section class="products-section">
+
+        <div class="listing-heading">
+
+            <h2>All Products</h2>
+
+            {% if search %}
+                <p>Search results for: {{ search }}</p>
+            {% endif %}
+
+        </div>
+
+
+        <div class="product-container">
+
+            {% for product in products %}
+
+                <div class="product-card">
+
+                   <a href="{% url 'product_details' product.id %}">
+
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                            alt="{{ product.product_name }}">
+                        {% endif %}
+
+                    </a>
+
+                    <h3>{{ product.product_name }}</h3>
+
+                    <p class="brand">{{ product.brand }}</p>
+
+                    <p class="category-name">
+                        {{ product.category.category_name }}
+                    </p>
+
+                    <p class="price">
+                        ₹{{ product.price }}
+                    </p>
+
+                    {% if product.discount_price %}
+                        <p class="discount-price">
+                            ₹{{ product.discount_price }}
+                        </p>
+                    {% endif %}
+
+                    <span class="rating">
+                        ⭐ {{ product.rating }}
+                    </span>
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-products">
+                    <h3>No Products Found</h3>
+                    <p>Try another search or category.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

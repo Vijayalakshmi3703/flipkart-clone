@@ -16,9 +16,30 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from flipkart.views import home
+from django.conf import settings
+from django.conf.urls.static import static
+from flipkart.views import (
+    home, product_list, product_details, register,
+    user_login, user_logout, add_to_cart, cart,
+    update_cart, remove_from_cart, checkout, order_success
+)
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home, name='home'),
+    path('products/', product_list, name='product_list'),
+    path('product/<int:id>/', product_details, name='product_details'),
+    path('register/', register, name='register'),
+    path('login/', user_login, name='login'),
+    path('logout/', user_logout, name='logout'),
+    path('add-to-cart/<int:id>/', add_to_cart, name='add_to_cart'),
+    path('cart/', cart, name='cart'),
+    path('update-cart/<int:id>/', update_cart, name='update_cart'),
+    path('remove-cart/<int:id>/', remove_from_cart, name='remove_from_cart'),
+    path('checkout/', checkout, name='checkout'),
+    path('order-success/<int:id>/', order_success, name='order_success'),
+    path('order-success/<int:id>/', order_success, name='order_success'),
 ]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

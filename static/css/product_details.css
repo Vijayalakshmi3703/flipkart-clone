@@ -1,0 +1,148 @@
+
+.product-details-container {
+    display: flex;
+    gap: 50px;
+    padding: 40px;
+    background-color: white;
+    margin: 30px auto;
+    max-width: 1200px;
+    border-radius: 10px;
+}
+
+.product-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.product-image img {
+    width: 100%;
+    max-width: 450px;
+    height: 450px;
+    object-fit: contain;
+}
+
+.product-info {
+    flex: 1;
+    padding: 20px;
+}
+
+.brand {
+    color: #777;
+    font-size: 18px;
+}
+
+.product-info h1 {
+    font-size: 28px;
+    color: #222;
+    margin: 10px 0;
+}
+
+.category {
+    color: #666;
+}
+
+.rating {
+    display: inline-block;
+    background-color: #388e3c;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.description {
+    color: #555;
+    line-height: 1.7;
+}
+
+.price-section {
+    margin-top: 20px;
+}
+
+.discount-price {
+    color: #212121;
+    font-size: 30px;
+}
+
+.original-price {
+    color: #777;
+    text-decoration: line-through;
+    font-size: 18px;
+}
+
+.discount-text {
+    color: #388e3c;
+    font-weight: bold;
+}
+
+.stock {
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.available {
+    color: #388e3c;
+}
+
+.unavailable {
+    color: red;
+}
+
+.add-cart-btn,
+.buy-now-btn {
+    width: 220px;
+    padding: 14px;
+    margin: 10px 10px 10px 0;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-cart-btn {
+    background-color: #ff9f00;
+}
+
+.add-cart-btn:hover {
+    background-color: #e68a00;
+}
+
+.buy-now-btn {
+    background-color: #fb641b;
+}
+
+.buy-now-btn:hover {
+    background-color: #e85b16;
+}
+
+.out-of-stock-btn {
+    background-color: #999;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+    .product-details-container {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .product-image img {
+        height: 300px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .add-cart-btn,
+    .buy-now-btn {
+        width: 100%;
+    }
+}

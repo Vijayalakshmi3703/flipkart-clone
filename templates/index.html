@@ -16,31 +16,33 @@
     <h2>Shop By Category</h2>
 
     <div class="category-container">
+{% for category in categories %}
 
-        {% for category in categories %}
+<div class="category-card">
+    
+<a href="{% url 'product_list' %}?category={{ category.id }}"
+   class="category-link"
+   style="color: black !important; text-decoration: none !important;">
 
-        <div class="category-card">
+    {% if category.category_image %}
+        <img src="{{ category.category_image.url }}"
+             alt="{{ category.category_name }}">
+    {% endif %}
 
-            {% if category.category_image %}
+    <h3 style="color: black !important; text-decoration: none !important;">
+        {{ category.category_name }}
+    </h3>
 
-            <img
-                src="{{ category.category_image.url }}"
-                alt="{{ category.category_name }}"
-            >
+</a>
 
-            {% endif %}
+</div>
 
-            <h3>
-                {{ category.category_name }}
-            </h3>
-
-        </div>
-
-        {% endfor %}
+{% endfor %}
 
     </div>
 
 </section>
+
 
 
 <section class="product-section">
@@ -51,42 +53,54 @@
 
         {% for product in products %}
 
-        <div class="product-card">
+        <a href="{% url 'product_details' product.id %}"
+            class="product-link"
+            style="color: #222 !important; text-decoration: none !important;">
 
-            {% if product.image %}
+            <div class="product-card">
 
-            <img
-                src="{{ product.image.url }}"
-                alt="{{ product.product_name }}"
-            >
+                {% if product.image %}
 
-            {% endif %}
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.product_name }}"
+                >
 
-            <h3>
-                {{ product.product_name }}
-            </h3>
+                {% endif %}
 
-            <p class="brand">
-                {{ product.brand }}
-            </p>
+               <h3 style="color: #222; text-decoration: none;">
+                    {{ product.product_name }}
+                </h3>
 
-            <p class="price">
-                ₹{{ product.price }}
-            </p>
+                <p class="brand">
+                    {{ product.brand }}
+                </p>
 
-            {% if product.discount_price %}
+                {% if product.discount_price %}
 
-            <p class="discount-price">
-                ₹{{ product.discount_price }}
-            </p>
+                <p class="price">
+                    ₹{{ product.discount_price }}
+                </p>
 
-            {% endif %}
+                <p class="discount-price">
+                    ₹{{ product.price }}
+                </p>
 
-            <span class="rating">
-                ⭐ {{ product.rating }}
-            </span>
+                {% else %}
 
-        </div>
+                <p class="price">
+                    ₹{{ product.price }}
+                </p>
+
+                {% endif %}
+
+                <span class="rating">
+                    ⭐ {{ product.rating }}
+                </span>
+
+            </div>
+
+        </a>
 
         {% empty %}
 
